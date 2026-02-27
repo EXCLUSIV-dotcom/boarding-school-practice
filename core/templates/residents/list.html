@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+{% load static %}
+<head>
+    <title>Воспитанники</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'core/favicon.ico' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-light: #E8F5E9;
+            --primary-dark: #2E7D32;
+        }
+        body {
+            background-color: var(--primary-light);
+            color: #333;
+        }
+        .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+        .btn-warning { background-color: #FFA726; border-color: #FFA726; }
+        .btn-danger { background-color: #EF5350; border-color: #EF5350; }
+        .card { border: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 10px; }
+        .table thead th {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-4">
+    <div class="card p-4">
+        <h2>Список воспитанников</h2>
+
+        {% if request.session.user_id %}
+            <a href="{% url 'resident_create' %}" class="btn btn-primary mb-3">Добавить воспитанника</a>
+        {% endif %}
+
+        <!-- Поиск и фильтрация -->
+        <form method="get" class="mb-3">
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <input type="text" name="q" value="{{ query|default:'' }}" class="form-control" placeholder="Поиск по ФИО...">
+                </div>
+                <div class="col-md-4">
+                    <select name="status" class="form-select">
+                        <option value="">Все статусы</option>
+                        <option value="активный" {% if status_filter == 'активный' %}selected{% endif %}>Активный</option>
+                        <option value="выпущен" {% if status_filter == 'выпущен' %}selected{% endif %}>Выпущен</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-outline-secondary w-100">Применить</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ФИО</th>
+                        <th>Дата рождения</th>
+                        <th>Дата поступления</th>
+                        <th>Статус</th>
+                        {% if request.session.user_id %}
+                            <th>Действия</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in residents %}
+                    <tr>
+                        <td>{{ r.full_name }}</td>
+                        <td>{{ r.birth_date }}</td>
+                        <td>{{ r.admission_date }}</td>
+                        <td>{{ r.status }}</td>
+                        {% if request.session.user_id %}
+                        <td>
+                            <a href="{% url 'resident_edit' r.id %}" class="btn btn-sm btn-warning">Изменить</a>
+                            <a href="{% url 'resident_delete' r.id %}" class="btn btn-sm btn-danger">Удалить</a>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="{% if request.session.user_id %}5{% else %}4{% endif %}" class="text-center">Нет воспитанников</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <a href="/" class="btn btn-secondary">На главную</a>
+    </div>
+</div>
+</body>
+</html>
