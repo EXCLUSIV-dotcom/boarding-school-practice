@@ -18,4 +18,8 @@ urlpatterns = [
     path('lessons/<int:pk>/delete/', views.lesson_delete, name='lesson_delete'),
     path('medical/<int:pk>/edit/', views.medical_edit, name='medical_edit'),
     path('medical/<int:pk>/delete/', views.medical_delete, name='medical_delete'),
+    path('rooms/', views.room_list, name='room_list'),
+    path('rooms/new/', views.room_create, name='room_create'),
+    path('rooms/<int:pk>/edit/', views.room_edit, name='room_edit'),
+    path('rooms/<int:pk>/delete/', views.room_delete, name='room_delete'),
 ]

@@ -1,91 +1,54 @@
-<!DOCTYPE html>
-<html>
-{% load static %}
-<head>
-    <title>Дом-интернат</title>
-    <link rel="icon" type="image/x-icon" href="{% static 'core/favicon.ico' %}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #4CAF50;
-            --primary-light: #E8F5E9;
-            --primary-dark: #2E7D32;
-            --white: #FFFFFF;
-        }
-        body {
-            background-color: var(--primary-light);
-            color: #333;
-        }
-        .navbar-brand, h1, h2, h3, h4, h5 {
-            color: var(--primary-dark);
-        }
-        .btn-primary {
-            background-color: var(--primary);
-            border-color: var(--primary);
-        }
-        .btn-primary:hover {
-            background-color: #388E3C;
-            border-color: #388E3C;
-        }
-        .card {
-            border: none;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-            border-radius: 10px;
-        }
-        .list-group-item-action {
-            color: var(--primary-dark);
-        }
-        .list-group-item-action:hover {
-            background-color: var(--primary-light);
-        }
-        .alert {
-            border-radius: 8px;
-        }
-        .container {
-            padding-bottom: 2rem;
-        }
-    </style>
-</head>
-<body>
-<div class="container mt-4">
-    <h1>Дом-интернат для детей с ОВЗ</h1>
+{% extends 'base.html' %}
 
-    {% if request.session.user_id %}
-        <p>Вы вошли как: <strong>{{ request.session.username }}</strong> |
-        <a href="{% url 'logout' %}" class="text-decoration-underline">Выйти</a></p>
-    {% else %}
-        <p class="text-muted">Режим просмотра (гость). <a href="{% url 'login' %}" class="text-decoration-underline">Войти</a> для редактирования.</p>
-    {% endif %}
+{% block title %}Главная - Теремок{% endblock %}
 
-    <div class="row mt-4 g-4">
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Воспитанники</h5>
-                    <p class="display-6">{{ residents_count }}</p>
-                    <a href="{% url 'resident_list' %}" class="btn btn-primary">Просмотреть</a>
-                </div>
-            </div>
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold text-success">Панель управления</h2>
+        <p class="text-muted">Добро пожаловать в систему учета дома-интерната.</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Карточка Воспитанники -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card card-custom h-100 text-center p-4">
+            <div class="display-4 text-success mb-2">👶</div>
+            <h3 class="h5 fw-bold">Воспитанники</h3>
+            <p class="display-6 fw-bold text-dark my-3">{{ residents_count|default:"0" }}</p>
+            <a href="{% url 'resident_list' %}" class="btn btn-primary-custom w-100">Управление</a>
         </div>
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Занятия</h5>
-                    <p class="display-6">{{ lessons_count }}</p>
-                    <a href="{% url 'lesson_list' %}" class="btn btn-primary">Просмотреть</a>
-                </div>
-            </div>
+    </div>
+
+    <!-- Карточка Занятия -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card card-custom h-100 text-center p-4">
+            <div class="display-4 text-warning mb-2">📚</div>
+            <h3 class="h5 fw-bold">Занятия</h3>
+            <p class="display-6 fw-bold text-dark my-3">{{ lessons_count|default:"0" }}</p>
+            <a href="{% url 'lesson_list' %}" class="btn btn-primary-custom w-100">Управление</a>
         </div>
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h5 class="card-title">Медзаписи</h5>
-                    <p class="display-6">{{ medical_count }}</p>
-                    <a href="{% url 'medical_list' %}" class="btn btn-primary">Просмотреть</a>
-                </div>
-            </div>
+    </div>
+
+    <!-- Карточка Медзаписи -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card card-custom h-100 text-center p-4">
+            <div class="display-4 text-danger mb-2">🩺</div>
+            <h3 class="h5 fw-bold">Медзаписи</h3>
+            <p class="display-6 fw-bold text-dark my-3">{{ medical_count|default:"0" }}</p>
+            <a href="{% url 'medical_list' %}" class="btn btn-primary-custom w-100">Управление</a>
+        </div>
+    </div>
+
+    <!-- Карточка Комнаты -->
+    <div class="col-md-6 col-lg-3">
+        <div class="card card-custom h-100 text-center p-4">
+            <div class="display-4 text-info mb-2">🏠</div>
+            <h3 class="h5 fw-bold">Комнаты</h3>
+            <p class="display-6 fw-bold text-dark my-3">{{ rooms_count|default:"0" }}</p>
+            <a href="{% url 'room_list' %}" class="btn btn-primary-custom w-100">Управление</a>
         </div>
     </div>
 </div>
-</body>
-</html>
+{% endblock %}

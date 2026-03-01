@@ -1,0 +1,157 @@
+{% load static %}  <!-- <--- ДОБАВЬТЕ ЭТУ СТРОКУ ПЕРВОЙ -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Дом-интернат «Теремок»{% endblock %}</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'core/favicon.ico' %}">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts (опционально, для красоты) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2E7D32; /* Глубокий зеленый */
+            --primary-light: #E8F5E9;
+            --accent-color: #FFA726; /* Оранжевый акцент */
+            --text-dark: #333;
+            --sidebar-width: 250px;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f6f9;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        /* Навигация */
+        .navbar-custom {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+            font-weight: 600;
+        }
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+        .user-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        /* Контент */
+        .main-content {
+            flex: 1;
+            padding: 30px 0;
+        }
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            background: white;
+            overflow: hidden;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary-color), #43A047);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 700;
+            border: none;
+        }
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background-color: #1B5E20;
+            transform: scale(1.05);
+        }
+        .table-custom thead th {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            border: none;
+            font-weight: 700;
+        }
+        .table-custom tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+        footer {
+            background: #fff;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+            margin-top: auto;
+            color: #777;
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Навигация -->
+<nav class="navbar navbar-expand-lg navbar-custom mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">🏫 Теремок</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'resident_list' %}">Воспитанники</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'lesson_list' %}">Занятия</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'medical_list' %}">Медзаписи</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'room_list' %}">Комнаты</a></li>
+            </ul>
+            <div class="d-flex align-items-center">
+                {% if request.session.display_name %}
+                    <span class="user-badge me-3">👤 {{ request.session.display_name }}</span>
+                    <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-light">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-sm btn-outline-light">Вход</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Основной контент -->
+<div class="container main-content">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<!-- Подвал -->
+<footer>
+    <div class="container">
+        <small>&copy; 2026 ГБУ «Республиканский дом-интернат для детей «Теремок»». Все права защищены.</small>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,12 @@
+*.pyc
+__pycache__/
+db.sqlite3
+.env
+venv/
+.venv/
+env/
+*.log
+media/
+staticfiles/
+# Игнорируем файл настроек с паролями, если он есть
+local_settings.py
